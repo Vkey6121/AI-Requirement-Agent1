@@ -1,0 +1,56 @@
+<html>
+<body>
+
+<h2>Business Analyst</h2>
+
+<textarea id="req"></textarea>
+
+<br>
+
+<button onclick="generate()">Generate</button>
+<button onclick="submit()">Submit</button>
+
+<pre id="out"></pre>
+
+<script>
+
+let story=""
+
+async function generate(){
+
+let req=document.getElementById("req").value
+
+const res=await fetch(
+"http://localhost:8000/generate",
+{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({text:req})
+})
+
+const data=await res.json()
+
+story=data.story
+
+document.getElementById("out").innerText=story
+
+}
+
+async function submit(){
+
+await fetch(
+"http://localhost:8000/submit",
+{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({text:story})
+})
+
+alert("submitted")
+
+}
+
+</script>
+
+</body>
+</html>

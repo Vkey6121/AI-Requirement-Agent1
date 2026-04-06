@@ -1,0 +1,52 @@
+<html>
+<body>
+
+<h2>Reviewer</h2>
+
+<button onclick="load()">Load Stories</button>
+
+<div id="stories"></div>
+
+<script>
+
+async function load(){
+
+const res=await fetch(
+"http://localhost:8000/stories"
+)
+
+const data=await res.json()
+
+let html=""
+
+data.forEach(s=>{
+
+html+=`
+<div>
+${s[0]} - ${s[2]}
+<button onclick="approve(${s[0]})">
+Approve
+</button>
+</div>
+`
+})
+
+document.getElementById("stories").innerHTML=html
+
+}
+
+async function approve(id){
+
+await fetch(
+"http://localhost:8000/approve/"+id,
+{method:"POST"}
+)
+
+load()
+
+}
+
+</script>
+
+</body>
+</html>

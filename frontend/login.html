@@ -1,0 +1,29 @@
+<html>
+<body>
+
+<h2>AI Requirement Tool</h2>
+
+<select id="role">
+<option>Analyst</option>
+<option>Reviewer</option>
+</select>
+
+<button onclick="login()">Login</button>
+
+<script>
+
+function login(){
+
+let role=document.getElementById("role").value
+
+if(role=="Analyst")
+window.location="analyst.html"
+else
+window.location="reviewer.html"
+
+}
+
+</script>
+
+</body>
+</html>

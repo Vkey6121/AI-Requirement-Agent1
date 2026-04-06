@@ -1,0 +1,6 @@
+crewai
+langchain
+langchain-community
+fastapi
+uvicorn
+sqlite-utils
